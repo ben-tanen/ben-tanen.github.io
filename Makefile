@@ -1,8 +1,12 @@
+# Always resolve from public PyPI (matches uv.lock, CI, and Dependabot),
+# overriding any machine-wide index such as a corporate mirror
+export UV_DEFAULT_INDEX := https://pypi.org/simple
+
 # --------------------------------------------------------------------------
 # Notion Bridge
 # --------------------------------------------------------------------------
 
-NOTION_CMD = op run --env-file=_env/.env -- uv run --project _env/notion_bridge python3
+NOTION_CMD = op run --env-file=_env/.env -- uv run --locked --project _env/notion_bridge python3
 SYNC_SCRIPT = _env/notion_bridge/cli.py
 
 # Sync Notion → Jekyll
@@ -22,7 +26,7 @@ sync:
 # --------------------------------------------------------------------------
 
 TEST_DIR = _env/notion_bridge/tests
-TEST_CMD = uv run --project _env/notion_bridge pytest
+TEST_CMD = uv run --locked --project _env/notion_bridge pytest
 
 # Run tests
 #   make test                          run transform tests only (fast, no API)
