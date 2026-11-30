@@ -21,3 +21,7 @@ packages = ["."]
 dev = [
     "pytest>=9.0.3",
 ]
+
+[tool.uv]
+# Older uv versions silently rewrite uv.lock in an older format
+required-version = ">=0.8"
