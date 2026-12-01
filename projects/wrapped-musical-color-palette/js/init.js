@@ -1,8 +1,8 @@
 const defaultAlbums = `spotify:album:2noRn2Aes5aoNVsU6iWThc // Discovery - Daft Punk
 spotify:album:2rmMeEq5D1Bg7YFRwtHBDr // xx - The xx
-spotify:album:2WzybRE5n1lgRAckI3dWpL // Bite The Hand - boygenius
+spotify:album:3FqqIeynZXFBcyLS9FlWMo // Vol.II - Angine De Potrine
 spotify:album:2NSzwyYvQvdOQAoEjrlw9c // Lost Weekend - Phoebe Bridgers
-spotify:album:3hvjTC9OSOrf6SFQmfqLNX // Boxer - The National
+spotify:album:3MROTtttK946gHaTkXeP8b // Ego Death At A Bachelorette Party - Hayley Williams
 spotify:album:1yEo1ZJE5ZgIF7LYrDTbMK // Double Infinity - Big Thief
 spotify:album:4bJCKmpKgti10f3ltz6LLl // 22, A Million - Bon Iver
 spotify:album:6DlLdXBGCsSDPOV8R2pCl7 // Two Star & The Dream Police - Mk.gee
@@ -103,7 +103,6 @@ async function regroup() {
     if (version !== regroupVersion || currentAlbums !== albums) return;
     grouping = next;
     renderGrid();
-    document.dispatchEvent(new Event("palette-regrouped"));
 }
 
 // ACTIONS

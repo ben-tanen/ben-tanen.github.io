@@ -124,10 +124,10 @@ function candidateGroups(points, p) {
 async function groupAlbums(hists, weights, p = gridParams) {
     const allAlbums = hists.map((_, i) => i).sort((a, b) => weights[b] - weights[a]);
     const points = colorPoints(hists, p);
-    if (points.length < 2) return { rows: [], leftovers: allAlbums, points };
+    if (points.length < 2) return { rows: [], leftovers: allAlbums };
 
     const cands = candidateGroups(points, p);
-    if (cands.length === 0) return { rows: [], leftovers: allAlbums, points };
+    if (cands.length === 0) return { rows: [], leftovers: allAlbums };
 
     // each candidate's color = score-weighted centroid of its points
     const centroids = cands.map(c => {
@@ -150,7 +150,7 @@ async function groupAlbums(hists, weights, p = gridParams) {
             pairs.push({ album, k, score: weights[album] ** p.weightPower * prominence ** p.prominencePower });
         });
     });
-    if (pairs.length === 0) return { rows: [], leftovers: allAlbums, points };
+    if (pairs.length === 0) return { rows: [], leftovers: allAlbums };
 
     // write the problem in LP format: x{j} = pair j chosen, y{k} = candidate k used as a row
     const num = v => v.toExponential(8),
@@ -188,7 +188,6 @@ async function groupAlbums(hists, weights, p = gridParams) {
         return {
             hex: toHex(oklabToSrgb(lab)),
             oklab: lab,
-            pointIds: pts,
             albums: prs.sort((a, b) => b.score - a.score).map(pr => pr.album),
         };
     });
@@ -196,5 +195,5 @@ async function groupAlbums(hists, weights, p = gridParams) {
     rows.sort((a, b) => rowWeight(b) - rowWeight(a));
 
     const used = new Set(rows.flatMap(r => r.albums));
-    return { rows, leftovers: allAlbums.filter(i => !used.has(i)), points };
+    return { rows, leftovers: allAlbums.filter(i => !used.has(i)) };
 }
