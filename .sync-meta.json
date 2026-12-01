@@ -588,9 +588,10 @@
       "status": "Draft"
     },
     "4020ec74-530b-8062-840a-e9af3a97b47c": {
-      "last_synced_at": "2026-10-24T13:13:52.982675+00:00",
+      "last_synced_at": "2026-12-01T02:26:09.296177+00:00",
+      "last_synced_hash": "c53aa67f332f91dd3284e5d0ac7378eedb23641cd0c281b7e8635dba28d32fb0",
       "slug": "wrapped-musical-color-palette",
-      "status": "Draft"
+      "status": "Staged"
     }
   },
   "projects": {

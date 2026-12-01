@@ -23,15 +23,16 @@ Aute cillum eu proident et pariatur. Ex proident nulla do ea commodo nostrud non
 <script src="/projects/wrapped-musical-color-palette/js/init.js"></script>
 <script src="/projects/wrapped-musical-color-palette/js/figures.js"></script>
 
+
 {% include section-break.html %}
 
 {% capture methodology-note %}
-	Tempor dolor eu ad ea sunt. Sint exercitation reprehenderit tempor ipsum excepteur officia officia amet deserunt amet eiusmod nisi. Dolor sit non consectetur duis id pariatur. Sint quis fugiat et anim. Excepteur quis magna voluptate in cillum proident exercitation quis mollit. Velit adipisicing et proident elit commodo enim qui labore adipisicing magna ea quis consequat amet Lorem. Ea in duis cillum.
+Tempor dolor eu ad ea sunt. Sint exercitation reprehenderit tempor ipsum excepteur officia officia amet deserunt amet eiusmod nisi. Dolor sit non consectetur duis id pariatur. Sint quis fugiat et anim. Excepteur quis magna voluptate in cillum proident exercitation quis mollit. Velit adipisicing et proident elit commodo enim qui labore adipisicing magna ea quis consequat amet Lorem. Ea in duis cillum.
 
-	{% include_file /projects/wrapped-musical-color-palette/html/figure-palette.html %}
+{% include_file /projects/wrapped-musical-color-palette/html/figure-palette.html %}
 
 	Dolore voluptate tempor et exercitation occaecat. Voluptate do reprehenderit in elit aliqua deserunt occaecat id minim consectetur amet ad nisi magna. Amet fugiat ipsum deserunt consectetur pariatur pariatur id elit id eu cupidatat anim minim mollit. Consectetur nulla consequat voluptate incididunt irure laboris ea. Consectetur irure laboris culpa pariatur nulla sunt eu ullamco dolor.
 
-	{% include_file /projects/wrapped-musical-color-palette/html/figure-grouping.html %}
+{% include_file /projects/wrapped-musical-color-palette/html/figure-grouping.html %}
 {% endcapture %}
 {% include methodology-note.html content=methodology-note %}
