@@ -54,7 +54,7 @@ endif
 run:
 	op run --env-file=_env/.env -- bundle exec jekyll serve \
 		$(if $(NOWATCH),,-w --livereload) \
-		$(if $(DRAFTS),--drafts) \
+		$(if $(DRAFTS),--drafts --future) \
 		$(if $(VERBOSE),--verbose)
 
 .PHONY: sync test run
