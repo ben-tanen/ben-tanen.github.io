@@ -2,21 +2,45 @@
 layout: post
 title: Your Musical Color Palette
 date: '2026-12-02 12:00:00'
+thumbnail: /assets/img/post-thumbnails/wrapped-musical-color-palette-0d7aa633.png
 ---
 
-Ex Lorem in non Lorem ullamco dolor est cupidatat deserunt veniam in amet consequat ipsum. Amet in ipsum ullamco officia magna consectetur ullamco. Irure in est nulla aute velit sit voluptate eiusmod. Pariatur irure in fugiat irure dolore anim adipisicing. Elit dolor laboris ad proident. Ut in ad Lorem minim Lorem. Adipisicing labore elit do elit. Consequat enim laborum culpa non excepteur officia anim aute.
+Today is the day: Wrapped 2026 has launched! As a Spotifier and lover of music data, Wrapped is always a big deal. While I didn’t have [the same chance](/p/3320ec74530b80f1a1ddf42de849486a?pvs=25) to work closely on Wrapped this year as I’ve had in the past, it is still very exciting to see what the team cooks up, especially as the stories are sent out into the world and digested, shared, and likely meme’d on.
+
+In celebration of the day, I decided to revisit one of the original story concepts I had pitched back in 2023 when I was on the Wrapped data team. The idea, one of a big compilation of pitches we discussed, was to embrace the colorful album artwork behind a listener’s favorite music and attempt to create a distinct color palette that defines their taste.
 
 {% include figure.html src="/assets/img/posts/wrapped-musical-color-palette-1a51b173.png" %}
 
-Magna irure officia labore reprehenderit Lorem cupidatat. Veniam minim ipsum in velit culpa ad enim eiusmod voluptate. Deserunt ut deserunt exercitation. Deserunt fugiat non commodo duis reprehenderit qui dolor adipisicing irure reprehenderit nisi. Incididunt ut ut non esse qui sunt nisi nulla officia ad ullamco. Reprehenderit incididunt sunt duis culpa eu aliqua do irure veniam minim excepteur ea fugiat magna adipisicing. Magna elit sint ipsum amet aute duis officia consectetur non reprehenderit exercitation tempor culpa aute sint.
+The idea never really got off the ground for a few reasons, but one of them was the complication of both parsing the colors from album artwork and then turning them into reliable and visually interesting color palettes for the hundreds of millions of users who might see it. But I figured that shouldn’t stop me from spinning up a toy example of the concept, just for fun. 
 
-Aute cillum eu proident et pariatur. Ex proident nulla do ea commodo nostrud non. Pariatur in dolore proident nulla quis dolor ut eiusmod tempor commodo cupidatat. Laboris mollit amet sit officia deserunt deserunt id labore occaecat aliqua commodo quis labore nisi. Cupidatat non eiusmod pariatur sit pariatur incididunt exercitation ut magna. Deserunt dolore ut ad sunt aute qui. Voluptate eu culpa velit incididunt do elit eiusmod.
+So, I present to you: Your Musical Color Palette!
+
+The tool gives you an opportunity to view the color distribution of your favorite albums and then it clusters those albums into groups that make up your musical color palette. I’ve given a starter set of albums (a mix of some of my favorites from 2026 plus older favorites that fill out the palette) so you can get a feel, but I encourage you to drop in your own list. You can also connect to your actual Spotify data and auto-generate a palette based on your top artists, tracks, and albums.
+
+{% include_file /projects/wrapped-musical-color-palette/html/explorer.html %}
+<link rel="stylesheet" href="/projects/wrapped-musical-color-palette/css/main.style.css">
+<script src="/projects/wrapped-musical-color-palette/js/spotify-auth.js"></script>
+<script src="/projects/wrapped-musical-color-palette/js/palette.js"></script>
+<script src="/assets/js/lib/highs.js"></script>
+<script src="/projects/wrapped-musical-color-palette/js/albums.js"></script>
+<script src="/projects/wrapped-musical-color-palette/js/grouping.js"></script>
+<script src="/projects/wrapped-musical-color-palette/js/grid.js"></script>
+<script src="/projects/wrapped-musical-color-palette/js/init.js"></script>
+<script src="/projects/wrapped-musical-color-palette/js/figures.js"></script>
+
+Now that I’ve put together this toy version of the story, I can confirm that it was the correct decision to nix this idea as the complexity of the color analysis and palette design is a bit much for a story sent out at scale, but it’s still something fun to play around with at a small scale.
+
+I’m curious to see what you make! Feel free to share your palette(s) or just your other Wrapped data from the year - I always love to see it!
 
 {% include section-break.html %}
 
 {% capture methodology-note %}
-Tempor dolor eu ad ea sunt. Sint exercitation reprehenderit tempor ipsum excepteur officia officia amet deserunt amet eiusmod nisi. Dolor sit non consectetur duis id pariatur. Sint quis fugiat et anim. Excepteur quis magna voluptate in cillum proident exercitation quis mollit. Velit adipisicing et proident elit commodo enim qui labore adipisicing magna ea quis consequat amet Lorem. Ea in duis cillum.
+Album artwork is pulled from [Spotify’s oEmbed API](https://developer.spotify.com/documentation/embeds/reference/oembed). Each album’s artwork is then analyzed for color distribution using [OKLab](https://bottosson.github.io/posts/oklab/), inspired by the work of [OKPalette](https://okpalette.color.pizza/). Each album’s color distribution is based on up to five distinct colors, which are generated by bucketing pixel colors by lightness, colorfulness, and hue in OKLab space and then scored by share of the image with a small boost for vivid accent colors.
 
-	Dolore voluptate tempor et exercitation occaecat. Voluptate do reprehenderit in elit aliqua deserunt occaecat id minim consectetur amet ad nisi magna. Amet fugiat ipsum deserunt consectetur pariatur pariatur id elit id eu cupidatat anim minim mollit. Consectetur nulla consequat voluptate incididunt irure laboris ea. Consectetur irure laboris culpa pariatur nulla sunt eu ullamco dolor.
+{% include_file /projects/wrapped-musical-color-palette/html/figure-palette.html %}
+
+	Albums are then assigned into palette colors/rows by clustering each album-color point (up to five per album) while accounting for the strongest groupings that assign each album only once. By default, assignments attempt to minimize the significance of black, white, and grey, but this is configurable in the “Configure palette” panel.
+
+	If you use your own Spotify data, top albums are determined based on [your top tracks from the specified time period](https://developer.spotify.com/documentation/web-api/reference/get-users-top-artists-and-tracks). Albums are then determined by aggregating tracks with priority for higher-ranking individual tracks. By default, albums listed first in the input field (which is auto-filled in order when you select “Get My Top Albums”) are prioritized in the color palette, but you can disable this in the “Configure palette” panel.
 {% endcapture %}
 {% include methodology-note.html content=methodology-note %}
