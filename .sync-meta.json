@@ -479,9 +479,9 @@
       "status": "Draft"
     },
     "3360ec74-530b-80e3-b1cb-c19cd76ef5f8": {
-      "last_synced_at": "2026-04-28T09:56:36.284684+00:00",
-      "last_synced_hash": "20d232318fb4c835956391823d75f354b89de0f36f434eabc03e693d2d0827ef",
-      "slug": "kalshi-rt-score",
+      "last_synced_at": "2026-12-02T06:46:23.139590+00:00",
+      "last_synced_hash": "82792431a4eed5e1ac51481f20a7aa14b064ccb2399cac33c475a1ddef0b9cd7",
+      "slug": "rant-kalshi-rt-score",
       "status": "Staged"
     },
     "3370ec74-530b-8007-80a7-c0a82ad550d7": {
@@ -587,12 +587,22 @@
       "slug": "mysterious-olympics-axis",
       "status": "Draft"
     },
+    "36b0ec74-530b-801c-9b28-ed7f52f80629": {
+      "last_synced_at": "2026-12-02T06:46:22.160059+00:00",
+      "last_synced_hash": "a11fee365101d1ba9eff3c006a9e8f40c7d0ecd8edce29dfe2cf9328e866461a",
+      "slug": "rant-gemini-music-video",
+      "status": "Staged"
+    },
+    "36b0ec74-530b-8056-ab5b-e5f6b7b0504a": {
+      "last_synced_at": "2026-12-02T06:46:22.160118+00:00",
+      "slug": "death-to-snl",
+      "status": "Draft"
+    },
     "4020ec74-530b-8062-840a-e9af3a97b47c": {
-      "last_synced_at": "2026-12-01T19:39:41.988589+00:00",
+      "last_synced_at": "2026-12-02T19:04:06.886395+00:00",
       "last_synced_hash": "04cd1d6055b425241fcc3f60eb6ab8125316b6ed5ae51a4a8c694756a47bd3d1",
       "slug": "wrapped-musical-color-palette",
-      "status": "Staged"
-      "status": "Staged"
+      "status": "Published"
     }
   },
   "projects": {
