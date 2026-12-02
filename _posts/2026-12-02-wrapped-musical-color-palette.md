@@ -5,7 +5,7 @@ date: '2026-12-02 12:00:00'
 thumbnail: /assets/img/post-thumbnails/wrapped-musical-color-palette-0d7aa633.png
 ---
 
-Today is the day: Wrapped 2026 has launched! As a Spotifier and lover of music data, Wrapped is always a big deal. While I didn’t have [the same chance](/p/3320ec74530b80f1a1ddf42de849486a?pvs=25) to work closely on Wrapped this year as I’ve had in the past, it is still very exciting to see what the team cooks up, especially as the stories are sent out into the world and digested, shared, and likely meme’d on.
+Today is the day: Wrapped 2026 has launched! As a Spotifier and lover of music data, Wrapped is always a big deal. While I didn’t have [the same chance]({% post_url 2023-12-01-wrapped-sound-town %}) to work closely on Wrapped this year as I’ve had in the past, it is still very exciting to see what the team cooks up, especially as the stories are sent out into the world and digested, shared, and likely meme’d on.
 
 In celebration of the day, I decided to revisit one of the original story concepts I had pitched back in 2023 when I was on the Wrapped data team. The idea, one of a big compilation of pitches we discussed, was to embrace the colorful album artwork behind a listener’s favorite music and attempt to create a distinct color palette that defines their taste.
 

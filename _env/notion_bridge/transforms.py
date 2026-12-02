@@ -245,11 +245,11 @@ def apply_transforms(
     )
 
     # Transform 7: resolve Notion page links
-    # Notion markdown exports inter-page links as (/hex-id?pvs=25)
+    # Notion inter-page links can use /<hex-id> or /p/<hex-id> before the query.
     if post_stem_by_page_id is None:
         post_stem_by_page_id = {}
-    notion_link_pattern = re.compile(r'\[([^\]]*)\]\(/([0-9a-f]{32})\?[^)]*\)')
-    notion_href_pattern = re.compile(r'href="/([0-9a-f]{32})\?[^"]*"')
+    notion_link_pattern = re.compile(r'\[([^\]]*)\]\(/(?:p/)?([0-9a-f]{32})\?[^)]*\)')
+    notion_href_pattern = re.compile(r'href="/(?:p/)?([0-9a-f]{32})\?[^"]*"')
     unresolved_notion_links = []
 
     def resolve_notion_link(match: re.Match) -> str:

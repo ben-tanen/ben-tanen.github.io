@@ -480,24 +480,31 @@ class TestItalicBoldMerging:
 
 
 class TestNotionPageLinks:
-    def test_resolve_db_link(self):
-        stem_map = {"abc123def456abc123def456abc123de": "2022-09-27-howdy-update"}
-        md = "[previously mentioned](/abc123def456abc123def456abc123de?pvs=25)"
+    @pytest.mark.parametrize("prefix", ["", "p/"])
+    @pytest.mark.parametrize("link", [
+        "[previously mentioned]({url})",
+        '<a href="{url}">previously mentioned</a>',
+    ])
+    def test_resolve_db_link(self, prefix, link):
+        page_id = "abc123def456abc123def456abc123de"
+        stem_map = {page_id: "2022-09-27-howdy-update"}
+        md = link.format(url=f"/{prefix}{page_id}?pvs=25")
         result, unknowns, _ = apply_transforms(md, post_stem_by_page_id=stem_map)
-        assert "{% post_url 2022-09-27-howdy-update %}" in result
+        assert result == link.format(url="{% post_url 2022-09-27-howdy-update %}")
         assert not unknowns
 
-    def test_unresolved_link_flagged(self):
-        md = "[some page](/abc123def456abc123def456abc123de?pvs=25)"
+    @pytest.mark.parametrize("prefix", ["", "p/"])
+    def test_unresolved_link_flagged(self, prefix):
+        md = f"[some page](/{prefix}abc123def456abc123def456abc123de?pvs=25)"
         result, unknowns, _ = apply_transforms(md, post_stem_by_page_id={})
-        # Link should be left as-is
-        assert "/abc123def456abc123def456abc123de?pvs=25" in result
+        assert result == md
         assert any("unresolved Notion page links" in u for u in unknowns)
 
-    def test_normal_links_untouched(self):
-        md = "[example](https://example.com)"
+    @pytest.mark.parametrize("url", ["https://example.com", "/p/ordinary-page?pvs=25"])
+    def test_normal_links_untouched(self, url):
+        md = f"[example]({url})"
         result, unknowns, _ = apply_transforms(md)
-        assert "[example](https://example.com)" in result
+        assert result == md
         assert not unknowns
 
 

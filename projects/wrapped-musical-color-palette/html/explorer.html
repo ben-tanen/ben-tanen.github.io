@@ -1,0 +1,129 @@
+<div id="palette-explorer">
+    <div id="palette-input">
+        <div id="palette-label-row">
+            <label for="palette-uris">Albums: Add Spotify album URIs, one per line</label>
+            <!-- help popover opens on hover, or on click/tap (focus) of the info icon -->
+            <span id="palette-uri-help-wrap">
+                <button id="palette-info-icon" aria-label="How to find an album URI">i</button>
+                <div id="palette-uri-help">
+                    <b>Finding an album URI</b>
+                    <ol>
+                        <li>In Spotify, open the album (not a song or playlist).</li>
+                        <li>Click ··· → Share → Copy Album Link. (Desktop: hold Alt / Option to get "Copy Spotify URI".)</li>
+                        <li>Paste it here, one album per line. URIs and links both work.</li>
+                    </ol>
+                    <pre>spotify:album:4LH4d3cOWNNsVw41Gqt2kv
+https://open.spotify.com/album/4LH4d3cOWNNsVw41Gqt2kv</pre>
+                    <small>Line order matters when "Weight albums by input order" is on: higher lines count more.</small>
+                    <b>Comments</b>
+                    <p>Anything after <code>//</code> is ignored, so you can label lines. "Get My Top Albums" does this for you, adding each album's name and artist.</p>
+                    <pre>spotify:album:4LH4d3cOWNNsVw41Gqt2kv <span class="comment">// Dark Side of the Moon</span></pre>
+                </div>
+            </span>
+        </div>
+        <textarea id="palette-uris" rows="10" spellcheck="false" wrap="off"></textarea>
+
+        <div id="palette-actions">
+            <button id="palette-make-btn" class="primary">Make My Palette</button>
+            <span>or</span>
+            <button id="palette-login-btn" class="spotify">Log in with Spotify</button>
+            <button id="palette-top-btn" class="spotify hidden">Get My Top Albums</button>
+            <span id="palette-auth-note" class="note hidden">Connected to Spotify · <a href="#" id="palette-logout">log out</a></span>
+        </div>
+
+        <div id="palette-allowlist" class="callout hidden">
+            <p>
+                <b>Sorry, you're not on this app's allowlist (yet).</b>
+                Spotify only lets small hobby apps like this one share listening data with a hand-picked list of users.
+                If you'd like to try it with your own top albums, send me an email and I'll add you.
+            </p>
+            <a id="palette-allowlist-email" class="button primary" href="#">Request access</a>
+        </div>
+
+        <details id="palette-lookup" class="callout">
+            <summary><b>Album lookup</b> <span id="palette-lookup-summary"></span></summary>
+            <ul id="palette-lookup-list"></ul>
+        </details>
+    </div>
+
+    <div id="palette-grid"></div>
+    <a id="palette-everything-else" class="hidden"></a>
+
+    <details id="palette-configure" class="callout">
+        <summary><b>Configure palette</b> <span id="palette-configure-summary"></span></summary>
+
+        <div id="palette-spotify-settings" class="section hidden">
+            <h4>Defining top albums from Spotify</h4>
+            <label>Top tracks from</label>
+            <div id="palette-time-range" class="segmented">
+                <button data-range="short_term">Last 4 weeks</button>
+                <button data-range="medium_term">Last 6 months</button>
+                <button data-range="long_term" class="selected">Last year</button>
+            </div>
+            <small class="segmented-note">What Spotify listening window to pull your top tracks from</small>
+            <div class="sliders">
+                <div class="slider">
+                    <label>Tracks to load <span></span></label>
+                    <input type="range" data-setting="nTracks" min="50" max="250" step="50">
+                    <small>How many of your top tracks to pull</small>
+                </div>
+            </div>
+            <p id="palette-apply-note" class="apply-note hidden">To apply these updated settings, click the "Get My Top Albums" button again.</p>
+        </div>
+
+        <div class="section">
+            <h4>Palette layout</h4>
+            <div class="sliders">
+                <div class="slider">
+                    <label>Max rows <span></span></label>
+                    <input type="range" data-setting="maxRows" min="2" max="12" step="1">
+                    <small>The most color rows to show</small>
+                </div>
+                <div class="slider">
+                    <label>Albums per row <span></span></label>
+                    <input type="range" data-setting="perRow" min="4" max="12" step="1">
+                    <small>Covers shown before the +N overflow</small>
+                </div>
+                <div class="slider">
+                    <label>Min albums per row <span></span></label>
+                    <input type="range" data-setting="minGroup" min="2" max="6" step="1">
+                    <small>Minimum albums required to define a color row</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h4>Palette weighting</h4>
+            <div class="sliders">
+                <div class="slider">
+                    <label>Preference for dominant colors <span></span></label>
+                    <input type="range" data-setting="favorDominant" min="0" max="1" step="0.1">
+                    <small>Higher weight favors clustering on more dominant colors in an album's palette</small>
+                </div>
+                <div class="slider">
+                    <label>Minimize black/white/grey colors <span></span></label>
+                    <input type="range" data-setting="mute" min="0" max="1" step="0.05">
+                    <small>Higher weight reduces significance of blacks, whites, and greys for clustering</small>
+                </div>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="palette-list-order">
+                <span>
+                    Weight albums by input order<br>
+                    <small>Albums included earlier are given preference for clustering</small>
+                </span>
+            </label>
+        </div>
+
+        <a id="palette-reset">Reset to defaults</a>
+    </details>
+
+    <div id="palette-hover-card" class="hidden">
+        <div class="album">
+            <img id="palette-hover-cover">
+            <div id="palette-hover-title"></div>
+        </div>
+        <div id="palette-hover-bar"></div>
+        <a id="palette-hover-link" target="_blank">Open in Spotify</a>
+    </div>
+</div>
